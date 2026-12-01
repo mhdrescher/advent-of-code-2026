@@ -32,6 +32,20 @@ size_t find_max_freq_idx(size_t *arr, size_t len) {
   return idx;
 }
 
+size_t find_min_freq_idx(size_t *arr, size_t len) {
+  size_t idx = 0;
+  size_t min_count = 1000; // max possible freq with numbers 0...999
+
+  for (size_t i = 0; i < len; i++) {
+    if (arr[i] > 0 && arr[i] < min_count) {
+      min_count = arr[i];
+      idx = i;
+    }
+  }
+
+  return idx;
+}
+
 int main(void) {
   FILE *fp;
   char s[10];
@@ -52,15 +66,31 @@ int main(void) {
   freqHMap(inventory, hMap, 1977);
 
   // Step 4 - find 3 highest values
-  size_t res_arr[3] = {0};
+  size_t res_arr_max_freq[3] = {0};
   for (size_t i = 0; i < 3; i++) {
     size_t idx = find_max_freq_idx(hMap, 1000);
-    res_arr[i] = idx;
+    res_arr_max_freq[i] = idx;
     printf("Number: %zu\tFrequency:%zu\n", idx, hMap[idx]);
     hMap[idx] = 0;
   }
 
-  printf("Code: %zu\n", res_arr[0] * res_arr[1] * res_arr[2]);
+  // Step 5 - Code 1, day 1
+  printf("Code: %zu\n",
+         res_arr_max_freq[0] * res_arr_max_freq[1] * res_arr_max_freq[2]);
 
+  // Step 6 - find 3 lowest values.
+  // Assumption: > 0
+
+  size_t res_arr_min_freq[3] = {0};
+  for (size_t i = 0; i < 3; i++) {
+    size_t idx = find_min_freq_idx(hMap, 1000);
+    res_arr_min_freq[i] = idx;
+    printf("Number: %zu\tFrequency:%zu\n", idx, hMap[idx]);
+    hMap[idx] = 0;
+  }
+
+  // Step 7 - Code 2, day 1
+  printf("Code: %zu\n",
+         res_arr_min_freq[0] * res_arr_min_freq[1] * res_arr_min_freq[2]);
   fclose(fp);
 }
