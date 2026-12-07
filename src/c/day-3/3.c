@@ -33,8 +33,8 @@ int main(void) {
     for (col = 0; col < MAX_COL - 2; col++) {
       if (map[row][col] == '#') {
         // edgLen must not extend out of the square
-        // FIX: Most likely place where there is an error: restricts edgeLen too
-        // much
+        // FIX: rotation size overly restricted for memory-efficient allocation
+        // of matrix
         for (int edgLen = 1;
              edgLen < (MAX_ROW - row) && edgLen <= (MAX_COL - col); edgLen++) {
           // normal check
