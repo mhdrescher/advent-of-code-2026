@@ -83,6 +83,7 @@ int main(void) {
 
     printf("Min instructions for %s%zu\n", s, col);
     inst_counter += col;
+    memset(s, 0, 20);
   }
   fclose(fp);
   printf("\nTotal minimal instructions: %d\n", inst_counter);
